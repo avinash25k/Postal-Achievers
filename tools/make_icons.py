@@ -45,6 +45,10 @@ def candidates():
     return seen
 
 def load_logo():
+    # The official logo is kept in the repository, so a build never depends on the website being reachable.
+    local = os.path.join(ROOT, "tools", "logo.png")
+    if os.path.exists(local):
+        print("USING LOGO:", local); return Image.open(local).convert("RGBA"), True
     best = None
     for u in candidates():
         try:
@@ -58,13 +62,7 @@ def load_logo():
             print(f"skip {u}: {e}")
     if best:
         print("USING LOGO:", best[0]); return best[1], True
-    print("WARNING: logo not reachable, using placeholder")
-    im = Image.new("RGBA", (600, 600), (255, 255, 255, 0))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((20, 20, 580, 580), 140, fill=INDIGO)
-    d.ellipse((330, 40, 560, 270), fill=SAFFRON)
-    d.text((300, 320), "PA", fill="white", font=font(260), anchor="mm")
-    return im, False
+    sys.exit("Logo not found: refusing to build with a placeholder logo")
 
 def font(size):
     for f in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf"]:
