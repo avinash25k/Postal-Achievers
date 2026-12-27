@@ -58,4 +58,7 @@ dependencies {
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation(platform("com.google.firebase:firebase-bom:33.15.0"))
     implementation("com.google.firebase:firebase-messaging")
+    constraints {
+        implementation("androidx.fragment:fragment:1.8.9") { because("Google Play reports the 1.1.0 pulled in by Play services as outdated") }
+    }
 }
